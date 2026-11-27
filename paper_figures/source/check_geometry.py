@@ -68,9 +68,14 @@ FIG3_CARDS = tuple(
     )
 )
 
-# fig1, fig4, fig5 are axis figures: only pairwise overlap is meaningful.
+FIG1_CARDS = tuple(
+    Card(f"row{i + 1}", fig1.CARD[0], y, fig1.CARD[0] + fig1.CARD[1], y + fig1.ROW_H)
+    for i, y in enumerate(fig1.ROW_Y)
+)
+
+# fig4, fig5 are axis figures: only pairwise overlap is meaningful.
 FIGURES = {
-    "fig1": (fig1, ()),
+    "fig1": (fig1, FIG1_CARDS),
     "fig2": (fig2, FIG2_CARDS),
     "fig3": (fig3, FIG3_CARDS),
     "fig4": (fig4, ()),

@@ -140,11 +140,10 @@ Our contributions are three:
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{../paper_figures/fig1_failure_audit.pdf}
-\caption{Each bar is 120 Without-EF samples, stacked by the mutually exclusive stage in which the judge rejected or accepted the netlist.
+\caption{The evaluation pipeline as five mutually exclusive stages: each of the 120 Without-EF samples per model stops at the first stage that rejects it. Circle area grows with the count; a dashed circle marks zero.
 ``No result span'' counts replies with no usable extraction span (7 for Qwen3.5-9B, 1 for DeepSeek-V4-Pro); ``JSON parse failure'' counts \texttt{json.loads} rejections (72 and 0).
-The navy tick marks where SAX starts: simulable netlists begin to its right.
-For Qwen that region is a thin sliver---three spectrum mismatches and one match---so the four cells on the right repeat those samples at equal width, marked enlarged, outside the 0--100 axis.
-Syntax pass is the mismatch plus match segments, and functional pass the match segment alone; counts are Table~\ref{tab:loci}.}
+The last two stages are the simulable netlists: syntax pass is their sum, functional pass the match node alone.
+Qwen reaches a spectrum on 4 samples and matches 1; DeepSeek-V4-Pro reaches 75 and matches 38. Counts are Table~\ref{tab:loci}.}
 \label{fig:twostage}
 \end{figure}
 
@@ -254,21 +253,14 @@ Thinking is disabled, so the sampled tokens are the visible reply.
 Generation uses temperature $1$, top-$p$ $1$, a torch seed equal to the sample index, a limit of 32{,}768 new tokens, and a stop string at \texttt{\textless /result\textgreater}.
 DeepSeek-V4-Pro is the API model name \texttt{deepseek-v4-pro}, called on 20 October 2026 at temperature $1$ with a 32{,}768-token completion budget and no stop string.
 The API returned a reasoning trace on every call.
-Scoring uses the netlist parsed from the string \texttt{reply\_text} stores.
-That string is the visible \texttt{content} when \texttt{content} contains \texttt{\textless result\textgreater}, which is true of 118 of the 120 calls.
-On the other two calls the visible content has no such tag.
-Crossbar $4\times4$ sample 1 has the tag only in \texttt{reasoning\_content}, and the scorer falls back to that trace.
-The stored netlist is rejected for the model name \texttt{osu}; it is neither simulation-valid nor a spectrum match, so the fallback leaves both $\passk{k}$ unchanged.
-It does move the stage table: under a visible-content-only rule this sample would be a second extraction failure and the model-name rejections would be 7 rather than 8.
-U-matrix sample 2 has the tag in neither field.
-That is the one extraction failure in Table~\ref{tab:twostage} and Table~\ref{tab:loci}.
-Ten reasoning traces contain \texttt{\textless result\textgreater}, but nine of those calls also carry the tag in the visible content, and the visible content is what was scored; the local 9B run has no separate reasoning field, and its judged string is the visible generation.
+Scoring uses the netlist parsed from the string \texttt{reply\_text} stores: the visible \texttt{content} when it contains \texttt{\textless result\textgreater} (118 of 120 calls), otherwise the reasoning trace.
+The one fallback, Crossbar $4\times4$ sample 1, is rejected for the model name \texttt{osu}, so both $\passk{k}$ are unchanged; under a visible-content-only rule the stage table would show a second extraction failure and 7 rather than 8 model-name rejections.
+U-matrix sample 2 has the tag in neither field: the single extraction failure in Tables~\ref{tab:twostage} and~\ref{tab:loci}.
+The local 9B run has no separate reasoning field; its judged string is the visible generation.
 
 Both runs cover $24 \times 5 = 120$ samples.
 Every DeepSeek call ended with finish reason \texttt{stop}; one Qwen call hit the 32{,}768-token cap.
-The shared prompt, temperature, sample count, and judge do not make the runs a controlled comparison of reasoning.
-Qwen is a local 9B checkpoint with thinking disabled.
-DeepSeek-V4-Pro is an API model that returned a reasoning trace on every call, and we do not have its weight hash or a matched token budget for that trace.
+The shared prompt, temperature, sample count, and judge do not make the runs a controlled comparison of reasoning: Qwen is a local 9B checkpoint with thinking disabled, while DeepSeek-V4-Pro returned a reasoning trace on every call, without an available weight hash or a matched token budget for that trace.
 
 \subsection{Shared protocol}
 
@@ -551,13 +543,11 @@ Keep the draw only when every transmission is finite.
 The eight-wavelength check is separate from the 1{,}000-point equality test.
 \item Write the prose from the graph, store the JSON as \texttt{reference}, and leave the restrictions file off.
 \end{enumerate}
-No ablation against a random draw of the same size has been run, so the procedure does not say whether failure-locus sampling beats ordinary synthetic circuits; that comparison would need the same question count, student, budget, and Without-EF judge.
-The reference-JSON control in Section~\ref{sec:prereg} is a different comparison---its epoch-8 score is 31 simulable netlists and 0 matches, and it is not a random-synthesis ablation.
+No ablation against a random draw of the same size has been run, so the procedure does not establish that failure-locus sampling beats ordinary synthetic circuits; that comparison would need the same question count, student, budget, and judge. The reference-JSON control in Section~\ref{sec:prereg} is a supervision-target comparison, not a random-synthesis ablation.
 
-The weights in Table~\ref{tab:train} are a hand-set allocation, not fitted to the text-heuristic frequencies or to Table~\ref{tab:loci}.
+The weights in Table~\ref{tab:train} are hand-set, not fitted to the text-heuristic frequencies or to Table~\ref{tab:loci}.
 Ellipsis and wrong-model each receive 280 items, matching the two skills the 9B run lacked: finishing a long repetitive object and keeping a SAX identifier with the wiring fixed.
 Comment items (160) force distinct numeric settings into a heater chain, while port items are only 80, although DeepSeek's dominant simulation block is the port map (24 of 120).
-No frequency-refit ablation has been run.
 
 The prompt also receives none of the format bans that PICBench derived from its own test-time errors; those bans are the restriction list, and using them here would leave the Without-EF protocol.
 The same 1{,}000 items are the question pool for both arms in Section~\ref{sec:prereg}, and copying \texttt{reference} supervises the gold circuit, including the schema.
@@ -668,12 +658,9 @@ PICBench experts & 24 & 7 (112) & 8 (160) \\
 Decontamination is lexical and structural: an eight-word shingle shared with any of the 24 problem texts, or with the in-context example, rejects the item.
 After generation, the longest shared word sequence has length five and occurs on 40 questions, the generic phrase ``one input and one output''; the other 960 share no five-word sequence, and no question contains an eight-word copy of a test problem.
 The strings for 8-QAM and 64-QAM are rejected, and so is the test WDM wavelength tuple; mesh widths $4$ and $8$ are rejected by the port check, and the generator's width histogram on the items that carry a width is $\{2: 59,\ 3: 76,\ 5: 70,\ 6: 75\}$.
-Neither the expert netlists nor teacher replies to the 24 test prompts are used as training targets. Generation does, however, use the 9B failure labels on those prompts to choose circuit families. PICBench therefore serves as a test-informed evaluation rather than an untouched holdout. The generator does not read expert JSON; a subsequent audit reads the 24 expert netlists solely to compare their fingerprints with the generated references.
-Each fingerprint is the multiset of SAX model ids, the multiset of directed port edges after instance names are replaced by (model, local index), and the external port roles.
-None of the 1{,}000 training references shares a fingerprint with any of the 24 expert files, so the kept graphs are not those files; that does not make the sampler independent of the test labels, and it does not rule out a near-duplicate.
-Twenty functional items, all of template \texttt{coupler\_phase\_line}, share the nonlinear-sign expert's SAX-model multiset---three \texttt{coupler} devices and one \texttt{straight\_heat\_metal}.
-Those items have five connections and the expert has four, so the edge fingerprint differs, and the other 980 items share no component multiset with any expert.
-Thus the audit finds no exact fingerprint match, but it does identify shared component sets and does not establish independence from the test set. The teacher filter subsequently evaluates all references on the full 1{,}000-point grid. All 1{,}000 produce finite spectra, with no reference-build errors recorded.
+Neither the expert netlists nor teacher replies to the 24 test prompts are used as training targets. Generation does, however, use the 9B failure labels on those prompts to choose circuit families, so PICBench serves as a test-informed evaluation rather than an untouched holdout. The generator does not read expert JSON; a subsequent audit reads the 24 expert netlists solely to compare fingerprints---the multiset of SAX model ids, the directed port edges after instance names are replaced by (model, local index), and the external port roles.
+None of the 1{,}000 training references shares a fingerprint with an expert file, but that does not make the sampler independent of the test labels or rule out a near-duplicate: twenty functional items (template \texttt{coupler\_phase\_line}) share the nonlinear-sign expert's SAX-model multiset, differing only in edge count (five connections against four). The other 980 items share no component multiset with any expert.
+The teacher filter subsequently evaluates all references on the full 1{,}000-point grid; all 1{,}000 produce finite spectra, with no reference-build errors recorded.
 
 \section{Teacher filter}
 \label{sec:teacher}
@@ -728,11 +715,9 @@ Table~\ref{tab:prereg} and Figure~\ref{fig:prereg} compare the base model with t
 \label{fig:prereg}
 \end{figure}
 
-We specified two alternative criteria for a practically relevant advantage of teacher answers over reference JSON: at least $10/120$ additional functional matches ($8.33$ percentage points of $\passk{1}$), or at least $2/24$ additional covered designs on functional $\passk{5}$. These are effect-size thresholds, not significance tests. We report each criterion separately because sample accuracy and design coverage can differ.
-A paired resample draws the 24 designs with replacement, 10{,}000 times, seed 20261021, and gives both students the same index on each draw.
-The observed gaps are $4/120$ matches and $4/24$ designs; their 2.5--97.5 percentile intervals are $1/120$--$8/120$ and $1/24$--$8/24$, respectively.
-The file is \path{logs/picbench/paired_student_bootstrap.json}.
-The point estimate meets the design-coverage criterion but not the sample-accuracy criterion. The intervals are descriptive and leave substantial uncertainty about the magnitude of the coverage benefit. Section~\ref{sec:limits} reports corresponding bootstrap intervals for the zero-shot rates. Even a larger advantage would not establish acquisition of general photonic design skills: the training prompts explicitly specify their circuits, and the evaluation contains only 24 test-informed designs.
+We specified two alternative criteria for a practically relevant advantage of teacher answers over reference JSON: at least $10/120$ additional functional matches ($8.33$ points of $\passk{1}$), or at least $2/24$ additional covered designs on functional $\passk{5}$. These are effect-size thresholds, not significance tests, reported separately because sample accuracy and design coverage can differ.
+A paired design-level resample (24 designs with replacement, 10{,}000 draws, seed 20261021; \path{logs/picbench/paired_student_bootstrap.json}) gives observed gaps of $4/120$ matches and $4/24$ designs, with 2.5--97.5 percentile intervals $1/120$--$8/120$ and $1/24$--$8/24$.
+The point estimate meets the coverage criterion but not the sample-accuracy criterion, and the intervals leave substantial uncertainty about the coverage benefit. Even a larger advantage would not establish general photonic design skill: the training prompts explicitly specify their circuits, and the evaluation contains only 24 test-informed designs.
 
 Teacher-Answer SFT was started from the local post-trained Qwen3.5-9B checkpoint on the 985 kept visible replies.
 The update is full-parameter, on four A100-80GB GPUs, ZeRO-3, maximum length 5{,}583, per-device batch size 1, gradient accumulation 2, and a constant learning rate of $5\times10^{-6}$.
@@ -777,7 +762,7 @@ Teacher-Answer, epoch 8 & 22.50 & 3.33 & 66.67 & 16.67 & measured \\
 \end{center}
 \end{table}
 
-A subsequent checkpoint audit evaluated Teacher-Answer epochs 1 and 2 under the same protocol. They yield 26 and 31 simulable samples, 7 and 9 matches, and 5 matched designs each (Appendix~\ref{app:checkpoints}). Thus the functional result is sensitive to checkpoint choice, and decreasing training loss does not imply improving PICBench performance. Epoch 8 remains the primary endpoint because the loss-based stopping rule selected it before PICBench evaluation; choosing epoch 2 retrospectively would use test performance for model selection. We report these post hoc results as a sensitivity analysis. Epochs 3--7 have not completed the same evaluation, so no complete functional learning curve is available. The thresholds were specified internally before evaluation; we do not claim a publicly timestamped preregistration.
+A subsequent checkpoint audit evaluated Teacher-Answer epochs 1 and 2 under the same protocol: 26 and 31 simulable samples, 7 and 9 matches, 5 matched designs each (Appendix~\ref{app:checkpoints}). The functional result is therefore sensitive to checkpoint choice, and decreasing training loss does not imply improving PICBench performance. Epoch 8 remains the primary endpoint because the loss-based stopping rule selected it before PICBench evaluation; choosing epoch 2 retrospectively would use test performance for model selection. Epochs 3--7 were not evaluated, so no complete functional learning curve is available. The thresholds were specified internally before evaluation; we do not claim a publicly timestamped preregistration.
 
 \section{The same 9B model on SPICE}
 \label{sec:spice}
@@ -912,30 +897,25 @@ The score file is \path{logs/netlistbench/glm53-teacher-1000-score.json}.
 
 The training procedure is test-informed diagnostic training: failure labels on PICBench determine the synthetic circuit families. Excluding exact references and screening overlap reduce direct copying but do not establish independent test-set generalization. A separate benchmark not used to design the generator is needed to assess that claim. The distillation comparison also uses one training run per arm; design-level bootstrap intervals do not capture variability across training seeds. Checkpoint sensitivity is substantial, and the available post hoc audit covers only epochs 1, 2, and 8.
 
-The NetlistBench zero-shot numbers are one completion from each of two models, Table~\ref{tab:spicefam} reports those counts, and device addition runs the other way on that pair.
-Table~\ref{tab:spicesft} is the same oracle on the two epoch-8 students, also one completion each, and those counts stay out of the PICBench rates.
-The 1{,}000 SPICE questions are indexed by 9B failure counts. The official oracle accepts 970 GLM-5.3 teacher replies; no student has been trained on them. An IR match is neither a SPICE transient result nor a PICBench spectrum match.
+The NetlistBench numbers are one completion per model (Tables~\ref{tab:spicefam} and~\ref{tab:spicesft}), and those counts stay out of the PICBench rates.
+The 1{,}000 SPICE questions are indexed by 9B failure counts; the official oracle accepts 970 GLM-5.3 teacher replies, on which no student has been trained. An IR match is neither a SPICE transient result nor a PICBench spectrum match.
 
 The judge is a compact-model circuit simulator on a fixed C-band grid: two netlists that match to ten decimals can still differ geometrically, and a netlist that matches can still be unrealizable as a layout (Figure~\ref{fig:netlist}).
 We report the quantity PICBench defines.
 
-The test has 24 designs and five samples, and the Qwen functional rate is one sample, so we report the counts alongside the rates.
-Samples within a design share a prompt, so an interval treating all 120 draws as independent ignores the design-level clustering. We therefore report both sample counts and design coverage and resample at the design level.
+The test has 24 designs and five samples, and the Qwen functional rate is one sample, so we report counts alongside rates and resample at the design level rather than treating the 120 draws as independent.
 A bootstrap over the 24 designs (10{,}000 resamples, seed 20261021) gives Qwen functional intervals of 0 to 2.50 ($\passk{1}$) and 0 to 12.50 ($\passk{5}$), and DeepSeek's 19.17 to 45.00 and 41.67 to 79.17.
-The same seed and the same design resample, paired across the two epoch-8 students, gives a functional-match gap of $4/120$ with interval $1/120$ to $8/120$ and a design-count gap of $4/24$ with interval $1/24$ to $8/24$.
-Each PICBench checkpoint was evaluated in one five-sample-per-design run; training and evaluation were not repeated across independent seeds.
+The same resample, paired across the two epoch-8 students, gives a functional-match gap of $4/120$ (interval $1/120$ to $8/120$) and a design-count gap of $4/24$ (interval $1/24$ to $8/24$).
+Training and evaluation were not repeated across independent seeds.
 
 Table~\ref{tab:loci} partitions the stored netlist, a reply can contain both an ellipsis and a comment, and the stage is the first reason \texttt{json.loads} fails.
 The format-repair numbers in Section~\ref{sec:repair} use a modified protocol.
 The synthetic prompts name the SAX models and the wiring, so the teacher filter is a transcription check on that pool.
 
 DeepSeek-V4-Pro was queried by API model name on one date without an available weight hash; later deployments under the same name may differ. The historical commercial-model rows are transcribed from PICBench and were not rerun.
-The 9B run and the DeepSeek-V4-Pro run share the prompt, sample count, temperature, completion cap, and judge, but not the reasoning configuration or deployment.
-The three later API runs share the prompt and the judge, while Qwen3.6-27B and GLM-5.3 use larger completion caps than the 32{,}768-token cap of the base comparison.
+The measured runs share the prompt and the judge but not the reasoning configuration, deployment, or token budget: Qwen3.6-27B and GLM-5.3 use larger completion caps than the 32{,}768-token cap of the base comparison.
 
-The teacher filter covers all six loci.
-The 15 spectrum mismatches sit in the functional and graft questions, 10 and 5, so the other four loci were kept in full.
-That split is a count on this generator and leaves the decision rule in Table~\ref{tab:prereg} unchanged.
+The 15 teacher-filter mismatches sit in the functional and graft questions (10 and 5); the other four loci were kept in full. That split is a count on this generator and leaves the decision rule in Table~\ref{tab:prereg} unchanged.
 
 \section{Conclusion}
 
@@ -1123,14 +1103,10 @@ Where a compound failure emits a step hint, the first failed step is an addition
 
 The PICBench judge used here is SAX 0.13.3 and JAX 0.4.34.
 The local student checkpoint is the post-trained Qwen3.5-9B weights, in Hugging Face form, loaded in bfloat16 with thinking disabled; the model card identifies that directory with \texttt{Qwen/Qwen3.5-9B}, and no separate content hash was stored.
-DeepSeek-V4-Pro was the API name \texttt{deepseek-v4-pro}, called on 20 October 2026 at temperature 1 with a 32{,}768-token completion budget and no stop string; Qwen3.6-27B was the API name \texttt{qwen3.6-27b}, called on 21 October 2026 with a 65{,}536-token completion budget; GLM-5.3 was the stored name \texttt{glm-5.3}, called on 20 October 2026, with 117 of those calls on a 131{,}072-token budget and three on 32{,}768.
-DeepSeek-V4.1-Flash was the API name \texttt{deepseek-v4.1-flash}, called on 21 October 2026, and 119 of its scored files use a 32{,}768-token budget while one uses 131{,}072, as recorded in Section~\ref{sec:protocol}.
-Section~\ref{sec:api} records the verdict counts, and the visible-content fallback onto \texttt{reasoning\_content} is the one in Section~\ref{sec:protocol}.
+API names, call dates, and token budgets are the ones recorded in Section~\ref{sec:protocol}: \texttt{deepseek-v4-pro} and \texttt{glm-5.3} on 20 October 2026, \texttt{qwen3.6-27b} and \texttt{deepseek-v4.1-flash} on 21 October 2026.
 Question generation used seed 20261020, the teacher was \texttt{glm-5.3} at temperature 0 with a 131{,}072-token budget, and the filter report is the file named in Section~\ref{sec:teacher}.
-Teacher-Answer SFT uses the hyperparameters in Section~\ref{sec:prereg}, and the epoch-8 PICBench decode is the score file named there.
-The Reference-JSON control uses the same hyperparameters, the same 2\% stopping rule, and the question reference inside \texttt{\textless result\textgreater}; its epoch-8 score file is \path{logs/picbench/qwen35-9b-reference-sft-epoch8/summary.json}, with 31 simulable netlists and 0 matches.
-The NetlistBench scores for the two epoch-8 students are \path{logs/netlistbench/qwen35-9b-visible-sft-epoch8-score.json} and \path{logs/netlistbench/qwen35-9b-reference-sft-epoch8-score.json}.
-The 1{,}000 SPICE teacher replies are scored in \path{logs/netlistbench/glm53-teacher-1000-score.json}, 970 passes, and no student was trained on them.
+Both SFT arms use the hyperparameters and the 2\% stopping rule in Section~\ref{sec:prereg}; the epoch-8 score files are \path{logs/picbench/qwen35-9b-reference-sft-epoch8/summary.json} (31 simulable, 0 matches) and the teacher-answer file named there.
+The NetlistBench scores for the two epoch-8 students are \path{logs/netlistbench/qwen35-9b-visible-sft-epoch8-score.json} and \path{logs/netlistbench/qwen35-9b-reference-sft-epoch8-score.json}; the 1{,}000 SPICE teacher replies are scored in \path{logs/netlistbench/glm53-teacher-1000-score.json} (970 passes, no student trained on them).
 The project repository is \url{https://github.com/anzy200299-ui/optics-agent}. This release includes the project source code, evaluation scripts, configuration files, manuscript, and figure-generation scripts. The synthetic question sets, per-sample score files, teacher-filter report, and checkpoint loss logs are not included in this release. The repository therefore provides a partial code release rather than the complete experimental artifacts required for independent reproduction.
 
 \end{document}

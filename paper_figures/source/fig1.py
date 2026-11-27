@@ -1,10 +1,10 @@
-"""Stage-of-failure audit: where each of the 120 Without-EF samples stopped.
+"""Stage-of-failure audit as a hand-drawn evaluation pipeline (paper Figure 3).
 
-Five mutually exclusive stages, stacked per model on one linear percent axis.
-Qwen's four simulable samples are a sliver at this scale, so an enlarged inset
-to the right repeats them at equal width, clearly outside the 0--100 axis.
+Instead of stacked bars, each model gets a five-stage flow: every reply falls
+out at the first stage that rejects it. Node size carries the count; the two
+rows share one geometry so the shapes can be compared stage by stage.
 
-Counts (Qwen3.5-9B / DeepSeek-V4-Pro):
+Counts (Qwen3.5-9B / DeepSeek-V4-Pro), out of 120 samples each:
   no result span     7 / 1
   json.loads reject 72 / 0
   SAX / schema      37 / 44
@@ -13,107 +13,101 @@ Counts (Qwen3.5-9B / DeepSeek-V4-Pro):
 """
 from __future__ import annotations
 
-import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
+import math
+
+from matplotlib.patches import Circle
 
 from style import (
     AMBER, AMBER_DEEP, BLUE, CORAL, GRAY, MUTED, NAVY, TEAL, WHITE,
-    curve_arrow, save, setup,
+    arrow, canvas, rounded, save, setup, text,
 )
 
-W, H = 7.0, 2.55
+W, H = 7.0, 4.35
 
-# name, (Qwen count, DeepSeek count), fill, hatch, count-label ink
+# name, fill, count-ink, hatch
 STAGES = (
-    ("No result span", (7, 1), AMBER, "..", NAVY),
-    ("JSON parse failure", (72, 0), AMBER_DEEP, None, WHITE),
-    ("SAX / schema reject", (37, 44), BLUE, "///", WHITE),
-    ("Spectrum mismatch", (3, 37), CORAL, "xx", NAVY),
-    ("Spectrum match", (1, 38), TEAL, None, WHITE),
+    ("No result\nspan", AMBER, NAVY, ".."),
+    ("JSON parse\nfailure", AMBER_DEEP, WHITE, None),
+    ("SAX / schema\nreject", BLUE, WHITE, "///"),
+    ("Spectrum\nmismatch", CORAL, NAVY, "xx"),
+    ("Spectrum\nmatch", TEAL, WHITE, None),
 )
+COUNTS = ((7, 72, 37, 3, 1), (1, 0, 44, 37, 38))
 MODELS = ("Qwen3.5-9B", "DeepSeek-V4-Pro")
-SYNTAX_PCT = (96.67, 37.5)  # where the simulable region begins
+
+# Public geometry used by check_geometry.py: two row cards.
+ROW_Y = (2.34, 0.62)
+ROW_H = 1.52
+CARD = (0.12, W - 0.24)
+XS = (2.06, 3.10, 4.14, 5.18, 6.22)  # node centers, shared by both rows
+R_MAX, R_MIN = 0.34, 0.085
+
+
+def radius(count: int) -> float:
+    if count == 0:
+        return R_MIN
+    return R_MIN + (R_MAX - R_MIN) * math.sqrt(count / 72.0)
+
+
+def row(ax, y0, name, counts) -> None:
+    rounded(ax, CARD[0], y0, CARD[1], ROW_H, WHITE, ec=NAVY, lw=1.0,
+            radius=0.08)
+    cy = y0 + ROW_H / 2.0 + 0.06
+    text(ax, CARD[0] + 0.16, cy + 0.10, name, fontsize=7.4,
+         fontweight="bold")
+    text(ax, CARD[0] + 0.16, cy - 0.14, "120 samples", fontsize=7.2,
+         color=MUTED)
+
+    for (label, fc, ink, hatch), x, c in zip(STAGES, XS, counts):
+        r = radius(c)
+        if c == 0:
+            ax.add_patch(Circle((x, cy), r, facecolor=WHITE, edgecolor=GRAY,
+                                lw=1.0, linestyle=(0, (2.5, 2)), zorder=4))
+            text(ax, x, cy, "0", fontsize=8.0, color=GRAY, ha="center",
+                 fontweight="bold", zorder=5)
+        else:
+            ax.add_patch(Circle((x, cy), r, facecolor=fc, edgecolor=NAVY,
+                                lw=0.9, hatch=hatch, zorder=4))
+            fs = 10.5 if c >= 30 else (9.0 if c >= 7 else 7.6)
+            if r < 0.14:  # tiny nodes: count sits just above the circle
+                text(ax, x, cy + r + 0.09, str(c), fontsize=8.4, color=NAVY,
+                     ha="center", fontweight="bold", zorder=5)
+            else:
+                text(ax, x, cy, str(c), fontsize=fs, color=ink, ha="center",
+                     fontweight="bold", zorder=5)
+
+    # flow arrows between consecutive nodes
+    for i in range(4):
+        x1 = XS[i] + radius(counts[i]) + 0.03
+        x2 = XS[i + 1] - radius(counts[i + 1]) - 0.03
+        arrow(ax, x1, cy, x2, cy, color=MUTED, lw=1.0, ms=7)
 
 
 def build() -> None:
-    fig, ax = plt.subplots(figsize=(W, H), dpi=120)
-    fig.patch.set_facecolor(WHITE)
-    ax.set_facecolor(WHITE)
-    fig.subplots_adjust(left=0.205, bottom=0.36, right=0.97, top=0.90)
+    fig, ax = canvas(W, H)
 
-    ypos = [1, 0]
-    left = [0.0, 0.0]
-    for _, counts, color, hatch, ink in STAGES:
-        pcts = [c / 1.2 for c in counts]
-        ax.barh(ypos, pcts, left=left, height=0.50, color=color,
-                edgecolor=NAVY, lw=0.7, hatch=hatch, zorder=3)
-        for i, y in enumerate(ypos):
-            if counts[i] >= 8:
-                ax.text(left[i] + pcts[i] / 2.0, y, str(counts[i]),
-                        ha="center", va="center", fontsize=9.5, color=ink,
-                        fontweight="bold", zorder=4)
-        left = [l + p for l, p in zip(left, pcts)]
+    # Column headers above the cards, aligned with the shared node centers.
+    for (label, fc, _, _), x in zip(STAGES, XS):
+        text(ax, x, 4.16, label, fontsize=8.6, ha="center", va="center",
+             fontweight="bold", linespacing=1.25)
+    text(ax, XS[0] - 0.02, 3.985, "", fontsize=1)
+    text(ax, (XS[0] + XS[2]) / 2.0, 3.94, "rejected before a spectrum",
+         fontsize=7.4, color=MUTED, ha="center")
+    ax.plot([XS[0] - 0.42, XS[2] + 0.42], [4.02, 4.02], color=GRAY, lw=0.8)
+    text(ax, (XS[3] + XS[4]) / 2.0, 3.94, "simulable",
+         fontsize=7.4, color=MUTED, ha="center")
+    ax.plot([XS[3] - 0.42, XS[4] + 0.42], [4.02, 4.02], color=GRAY, lw=0.8)
 
-    # Navy tick marks where SAX starts: simulable netlists begin to its right.
-    # DeepSeek's tick is labelled above its bar; Qwen's label is carried by
-    # the enlarged inset, since 96.67 leaves no room beside the axis end.
-    for y, xb in zip(ypos, SYNTAX_PCT):
-        ax.plot([xb, xb], [y + 0.26, y + 0.52], color=NAVY, lw=1.4, zorder=5)
-        if xb < 90:
-            ax.text(xb, y + 0.58, "SAX starts", ha="center", va="bottom",
-                    fontsize=7.8, color=NAVY, fontweight="bold", zorder=5)
+    row(ax, ROW_Y[0], MODELS[0], COUNTS[0])
+    row(ax, ROW_Y[1], MODELS[1], COUNTS[1])
 
-    ax.set_yticks(ypos)
-    ax.set_yticklabels(MODELS, fontsize=10, color=NAVY, fontweight="bold")
-    ax.set_ylim(-0.72, 1.92)
-    ax.tick_params(axis="y", which="both", left=False, length=0)
-    ax.set_xlim(0, 121)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.tick_params(axis="x", labelsize=8.5, length=4, width=0.8)
-    ax.set_xlabel("Percent of 120 Without-EF samples", fontsize=9, labelpad=6)
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(False)
-    for side in ("left", "bottom"):
-        ax.spines[side].set_color(NAVY)
-        ax.spines[side].set_linewidth(0.9)
-    ax.grid(True, axis="x", color=GRAY, lw=0.5, alpha=0.55, zorder=0)
-    ax.set_axisbelow(True)
-
-    # Conditional match rate, in the empty band above the Qwen bar.
-    ax.text(1.0, 1.70,
-            "Conditional on a spectrum:  Qwen 1/4  ·  DeepSeek 38/75",
-            fontsize=8.0, color=MUTED, ha="left", va="center")
-
-    # Legend: two rows of stage swatches, below the axis.
-    handles = [
-        Rectangle((0, 0), 1, 1, facecolor=color, edgecolor=NAVY, lw=0.6,
-                  hatch=hatch, label=name)
-        for name, _, color, hatch, _ in STAGES
-    ]
-    leg = ax.legend(handles=handles, loc="upper center",
-                    bbox_to_anchor=(0.47, -0.34), ncol=3, fontsize=8.2,
-                    frameon=False, handlelength=1.35, handleheight=1.0,
-                    columnspacing=1.5, handletextpad=0.55, borderpad=0.2)
-
-    # Enlarged inset for Qwen's four simulable samples, outside the axis.
-    ax.text(104.0, 1.62, "Qwen's 4 simulable\nsamples, enlarged\n(SAX starts at 96.67%)",
-            ha="left", va="top", fontsize=7.4, color=MUTED)
-    cells = ((CORAL, "3"), (CORAL, ""), (CORAL, ""), (TEAL, "1"))
-    ix, cell = 102.0, 3.7
-    iy = 0.78
-    for k, (c, lab) in enumerate(cells):
-        ax.add_patch(Rectangle((ix + k * cell, iy), cell - 0.5, 0.34,
-                               facecolor=c, edgecolor=NAVY, lw=0.7, zorder=4))
-        if lab:
-            ax.text(ix + k * cell + (cell - 0.5) / 2, iy + 0.17, lab,
-                    ha="center", va="center", fontsize=7.4, color=NAVY,
-                    fontweight="bold", zorder=5)
-    curve_arrow(ax, 98.6, 0.98, 101.4, 0.96, bend=0.10, color=MUTED, lw=0.9, ms=7)
-    ax.text(102.0, 0.52, "mismatch (3) + match (1)", ha="left", va="center",
-            fontsize=7.2, color=MUTED)
-    ax.text(102.0, 0.28, "outside the 0–100 axis", ha="left", va="center",
-            fontsize=7.2, color=MUTED)
-
+    # Footer: the two take-aways, kept short.
+    text(ax, 0.16, 0.40,
+         "Circle area grows with the count; every sample stops at its first rejecting stage.",
+         fontsize=8.0, color=NAVY)
+    text(ax, 0.16, 0.18,
+         "Conditional match rate: Qwen 1/4 = 25%   ·   DeepSeek-V4-Pro 38/75 = 50.7%.",
+         fontsize=8.0, color=MUTED)
     save(fig, "fig1_failure_audit")
 
 
