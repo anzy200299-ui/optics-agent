@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 
 from style import BLUE, BLUE_SOFT, CORAL, GRAY, MUTED, NAVY, TEAL, WHITE, save, setup
 
-W, H = 7.0, 3.65
+W, H = 7.0, 2.85
 MODELS = (
     ("Qwen3.5-9B", 3.33, 0.83, CORAL, True),
     ("DeepSeek-V4-Pro", 62.50, 31.67, TEAL, True),
@@ -21,11 +21,7 @@ MODELS = (
 
 def build() -> None:
     fig, ax = plt.subplots(figsize=(W, H), dpi=140)
-    fig.subplots_adjust(left=0.245, right=0.965, bottom=0.18, top=0.79)
-    fig.text(0.035, 0.94, "A runnable netlist can still be wrong", fontsize=14,
-             weight="bold", color=NAVY, va="top")
-    fig.text(0.035, 0.845, "PICBench Without EF  /  24 designs × 5 samples", fontsize=9,
-             color=MUTED)
+    fig.subplots_adjust(left=0.245, right=0.965, bottom=0.22, top=0.86)
     for i, (name, syntax, functional, _, _) in enumerate(MODELS):
         y = 4 - i
         ax.plot([0, 100], [y, y], color=GRAY, alpha=0.35, lw=0.7, zorder=0)
@@ -58,7 +54,7 @@ def build() -> None:
         plt.Line2D([], [], marker="o", ls="none", ms=7, markerfacecolor=WHITE,
                    markeredgecolor=BLUE, label="Simulable"),
     ]
-    ax.legend(handles=handles, loc="upper right", bbox_to_anchor=(1.02, 1.25),
+    ax.legend(handles=handles, loc="upper right", bbox_to_anchor=(1.02, 1.22),
               frameon=False, ncol=2, fontsize=8.5, handletextpad=0.35,
               columnspacing=1.4)
     save(fig, "fig4_syntax_function_gap")

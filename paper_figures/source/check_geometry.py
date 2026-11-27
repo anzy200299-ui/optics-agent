@@ -49,7 +49,8 @@ class Card:
 FIG6_CARDS = (
     Card("(a) netlist", fig6.AX, fig6.AY, fig6.AX + fig6.AW, fig6.AY + fig6.AH),
     Card("(b) circuit", fig6.BX, fig6.BY, fig6.BX + fig6.BW, fig6.BY + fig6.BH),
-    Card("(c) layout", fig6.CX, fig6.CY, fig6.CX + fig6.CW, fig6.CY + fig6.CH),
+    Card("(c) spectrum", fig6.SX, fig6.SY, fig6.SX + fig6.SW, fig6.SY + fig6.SH),
+    Card("(d) layout", fig6.CX, fig6.CY, fig6.CX + fig6.CW, fig6.CY + fig6.CH),
 )
 
 FIG2_CARDS = tuple(
@@ -58,10 +59,13 @@ FIG2_CARDS = tuple(
     for i in range(len(fig2.XS))
 )
 
-FIG3_CARDS = (
-    Card("teacher filter", 0.16, 3.36, 0.16 + (7.0 - 0.32), 3.36 + 1.20),
-    Card("students", 0.16, 1.24, 0.16 + (7.0 - 0.32), 1.24 + 2.00),
-    Card("footer", 0.16, 0.10, 0.16 + (7.0 - 0.32), 0.10 + 1.02),
+FIG3_CARDS = tuple(
+    Card(name, x, y, x + w, y + h)
+    for name, (x, y, w, h) in (
+        ("teacher filter", fig3.FILTER),
+        ("students", fig3.STUDENTS),
+        ("criteria", fig3.CRITERIA),
+    )
 )
 
 # fig1, fig4, fig5 are axis figures: only pairwise overlap is meaningful.

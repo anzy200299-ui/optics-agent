@@ -80,7 +80,7 @@ A Failure-Locus Audit of Photonic Netlist Generation}
 \maketitle
 
 \begin{abstract}
-A photonic netlist can execute without implementing the requested circuit. We audit five models on PICBench's 24 designs with five samples per design, without a restriction list or simulator feedback. We distinguish extraction failure, JSON parse failure, SAX/schema rejection, spectral mismatch, and spectral match under the benchmark's 1{,}000-wavelength, ten-decimal comparison of $|S|^2$. Qwen3.5-9B produces 4 simulable netlists and 1 match in 120 samples; 79 replies fail extraction or parsing. Four API models produce 64--98 simulable netlists but only 36--47 matches. Using failure categories observed on the test set, we generate 1{,}000 circuit-first questions and retain 985 spectrally checked teacher answers, including 84 model-dictionary repairs. At the loss-selected epoch-8 endpoint, teacher-answer fine-tuning yields 27 simulable netlists and 4 matches, compared with 31 and 0 under reference-JSON supervision. The advantage meets a pre-specified design-coverage threshold but falls below the sample-accuracy threshold. Earlier teacher-answer checkpoints yield 7 and 9 matches, showing sensitivity to checkpoint choice. Both epoch-8 students score below the base model on NetlistBench's structural SPICE evaluation. The results show that improved executability can coexist with limited spectral accuracy, checkpoint sensitivity, and no observed transfer to SPICE.
+A photonic netlist can execute without implementing the requested circuit, so an executability score alone can overstate what a model has learned. We audit five models on PICBench's 24 designs with five samples per design, without a restriction list or simulator feedback. We distinguish extraction failure, JSON parse failure, SAX/schema rejection, spectral mismatch, and spectral match under the benchmark's 1{,}000-wavelength, ten-decimal comparison of $|S|^2$. Qwen3.5-9B produces 4 simulable netlists and 1 match in 120 samples; 79 replies fail extraction or parsing. Four API models produce 64--98 simulable netlists but only 36--47 matches. Using failure categories observed on the test set, we generate 1{,}000 circuit-first questions and retain 985 spectrally checked teacher answers, including 84 model-dictionary repairs. At the loss-selected epoch-8 endpoint, teacher-answer fine-tuning yields 27 simulable netlists and 4 matches, compared with 31 and 0 under reference-JSON supervision. The advantage meets a pre-specified design-coverage threshold but falls below the sample-accuracy threshold. Earlier teacher-answer checkpoints yield 7 and 9 matches, showing sensitivity to checkpoint choice. Both epoch-8 students score below the base model on NetlistBench's structural SPICE evaluation. The results separate executability from circuit correctness: improved executability can coexist with limited spectral accuracy, checkpoint sensitivity, and no observed transfer to SPICE.
 \end{abstract}
 
 \section{Introduction}
@@ -97,16 +97,17 @@ Figure~\ref{fig:twostage} assigns every miss to the stage that rejected it.
 \caption{The object PICBench scores is the JSON netlist, not the mask.
 Panel (a) is one Mach--Zehnder: device instances, port bindings, a phase setting, and an arm length.
 Panel (b) is the circuit that JSON describes.
-Panel (c) is a schematic silicon-photonic layout of the same topology.
+Panel (c) sketches the object the judge compares: $|S|^2$ curves on the 1{,}000-wavelength grid, equal after ten-decimal rounding for a functional match; the two curves are illustrative, not measured.
+Panel (d) is a schematic silicon-photonic layout of the same topology.
 A spectrum match does not place or route that layout, and it does not check a PDK cell.
 The drawing is an illustration.
 It is not one of the 24 expert files, and it was not passed through SAX.}
 \label{fig:netlist}
 \end{figure}
 
-Aggregate syntax and functional rates leave the causes of failure unresolved. A reply may fail before simulation because it cannot be parsed, or after parsing because its models or ports are invalid. Even a simulable circuit may produce the wrong spectrum. Distinguishing these outcomes is necessary to tell whether fine-tuning improves circuit behavior or only executability.
+Aggregate syntax and functional rates leave the causes of failure unresolved. A reply may fail before simulation because it cannot be parsed, or after parsing because its models or ports are invalid. Even a simulable circuit may produce the wrong spectrum. Telling these outcomes apart is what lets us ask whether fine-tuning improves circuit behavior or only executability.
 
-PhIDO, PICopilot, and Chat-to-Chip sit next to this benchmark and score a different object: GDS validity, design scripts, and metasurface geometry \citep{sharma2025phido,jiang2026picopilot,zhang2025chattoschip}.
+PhIDO, PICopilot, and Chat-to-Chip sit next to this benchmark but score a different object: GDS validity, design scripts, and metasurface geometry \citep{sharma2025phido,jiang2026picopilot,zhang2025chattoschip}.
 On PhIDO queries of at most fifteen components, the strongest models reach end-to-end $\passk{5}$ around 57\%.
 A valid mask is a different outcome from a matching $|S|^2$.
 PICBench itself reports higher rates once a restriction list is added, or once the simulator error is returned for up to three revisions.
@@ -125,11 +126,11 @@ Per-sample accuracy and design-level coverage diverge: GLM-5.3 posts the highest
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{../paper_figures/fig5_model_pareto.pdf}
-\caption{Functional accuracy and design coverage for the five measured models. $\passk{1}$ is the fraction of matching samples; $\passk{5}$ is the fraction of designs with at least one match. GLM-5.3 has the highest sample accuracy but covers fewer designs than Qwen3.6-27B. The axes use equal scales; the dashed line marks equal rates. Model size, deployment, and reasoning configuration differ across runs.}
+\caption{Functional accuracy and design coverage for the five measured models, one point per model. $\passk{1}$ is the fraction of matching samples; $\passk{5}$ is the fraction of designs with at least one match. GLM-5.3 and Qwen3.6-27B (emphasized) show the reversal: GLM-5.3 has the highest sample accuracy but covers fewer designs than Qwen3.6-27B. The axes use equal scales; the dashed line marks equal rates. Model size, deployment, and reasoning configuration differ across runs.}
 \label{fig:pareto}
 \end{figure}
 
-Our contributions are threefold:
+Our contributions are three:
 \begin{itemize}
 \item A stage-level audit of five models under Without EF, separating extraction and parsing failures, simulator rejection, and spectral mismatch. Among the four API models, only 48.0--56.3\% of simulable netlists match the reference spectrum.
 \item A circuit-first generator of 1{,}000 questions targeting observed failure categories, with lexical and structural overlap checks. The categories are informed by test failures, and their manually assigned weights have not been compared with random circuit synthesis.
@@ -140,7 +141,7 @@ Our contributions are threefold:
 \centering
 \includegraphics[width=\linewidth]{../paper_figures/fig1_failure_audit.pdf}
 \caption{Each bar is 120 Without-EF samples, stacked by the mutually exclusive stage in which the judge rejected or accepted the netlist.
-``JSON not loaded'' joins a missing result span (7 for Qwen3.5-9B, 1 for DeepSeek-V4-Pro) to a \texttt{json.loads} rejection (72 and 0).
+``No result span'' counts replies with no usable extraction span (7 for Qwen3.5-9B, 1 for DeepSeek-V4-Pro); ``JSON parse failure'' counts \texttt{json.loads} rejections (72 and 0).
 The navy tick marks where SAX starts: simulable netlists begin to its right.
 For Qwen that region is a thin sliver---three spectrum mismatches and one match---so the four cells on the right repeat those samples at equal width, marked enlarged, outside the 0--100 axis.
 Syntax pass is the mismatch plus match segments, and functional pass the match segment alone; counts are Table~\ref{tab:loci}.}
@@ -564,7 +565,7 @@ The same 1{,}000 items are the question pool for both arms in Section~\ref{sec:p
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{../paper_figures/fig2_failure_verbalization.pdf}
-\caption{Circuit-first question generation. The six family counts are manually allocated from an earlier failure heuristic, not fitted to Table~\ref{tab:loci}. A schematic circuit illustrates graph construction; eight wavelength probes check finiteness, not spectral equality. The prose enters the prompt; the reference JSON is stored separately. Widths $4$ and $8$ are excluded. No reference exactly matches an expert graph fingerprint, but near-duplicates and test-informed family selection remain possible.}
+\caption{Circuit-first question generation in four steps. The six family counts are manually allocated from an earlier failure heuristic, not fitted to Table~\ref{tab:loci}. A schematic circuit illustrates graph construction; eight wavelength probes check finiteness, not spectral equality. The prose enters the prompt; the reference JSON is stored separately and feeds the teacher filter. Widths $4$ and $8$ are excluded. No reference exactly matches an expert graph fingerprint, but near-duplicates and test-informed family selection remain possible.}
 \label{fig:verbalization}
 \end{figure}
 
@@ -723,7 +724,7 @@ Table~\ref{tab:prereg} and Figure~\ref{fig:prereg} compare the base model with t
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{../paper_figures/fig3_teacher_sft.pdf}
-\caption{Teacher filtering and epoch-8 student evaluation. Of 1{,}000 teacher replies, 901 match the synthetic reference as stored, 84 match after a model-dictionary repair, and 15 are dropped. Both students train on the 985 retained questions. Points show counts out of 120 on a common 0--40 scale. Teacher-Answer yields fewer simulable samples than Reference-JSON (27 versus 31), but more spectral matches (4 versus 0). Its advantage meets the pre-specified design-coverage threshold and falls below the sample-accuracy threshold.}
+\caption{Teacher filtering and epoch-8 student evaluation. Of 1{,}000 teacher replies, 901 match the synthetic reference as stored, 84 match after a model-dictionary repair, and 15 are dropped. Both students train on the 985 retained questions. Points show counts out of 120 on a common 0--40 scale. Teacher-Answer yields fewer simulable samples than Reference-JSON (27 versus 31), but more spectral matches (4 versus 0). The bottom panel draws the two pre-specified effect-size criteria as bars with threshold ticks: the observed design-coverage gain (+4/24) clears its 2/24 bar, while the sample-accuracy gain (+4/120) falls short of the 10/120 bar.}
 \label{fig:prereg}
 \end{figure}
 
@@ -938,7 +939,7 @@ That split is a count on this generator and leaves the decision rule in Table~\r
 
 \section{Conclusion}
 
-The stage-level audit identifies two distinct obstacles in photonic netlist generation. Qwen3.5-9B usually fails before simulation, whereas the four API models frequently produce simulable circuits whose spectra do not match the reference. Executability alone therefore gives an incomplete account of performance under PICBench's compact-model judge.
+The stage-level audit separates two obstacles in photonic netlist generation. Qwen3.5-9B usually fails before simulation, whereas the four API models frequently produce simulable circuits whose spectra do not match the reference. Executability alone therefore gives an incomplete account of performance under PICBench's compact-model judge.
 
 Failure-informed synthetic supervision substantially increases the 9B model's executability, but functional gains remain small and sensitive to checkpoint choice. At the pre-specified epoch-8 endpoint, teacher-answer supervision exceeds reference JSON by four matching samples and four covered designs, meeting the coverage criterion but not the sample-accuracy criterion. Earlier checkpoints achieve more matches despite higher training loss. Because test failures informed the generator, these results support a diagnostic training study rather than an independent generalization claim. Both photonic students also perform worse than the base model on NetlistBench. Future comparisons need an untouched evaluation set, repeated training seeds, and a checkpoint-selection rule validated independently of the test tasks.
 

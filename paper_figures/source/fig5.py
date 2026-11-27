@@ -1,6 +1,8 @@
 """Functional sample accuracy versus design coverage on PICBench.
 
-Hand-drawn framing with exact, unjittered data coordinates and equal scales.
+Publication style: exact, unjittered data coordinates, equal axis scales,
+and a right-hand key instead of leader-line annotations. GLM-5.3 and
+Qwen3.6-27B are emphasized because the ranking flips between the two axes.
 """
 from __future__ import annotations
 
@@ -8,55 +10,34 @@ import matplotlib.pyplot as plt
 
 from style import BLUE, CORAL, GRAY, MUTED, NAVY, TEAL, WHITE, save, setup
 
-W, H = 7.0, 4.1
+W, H = 6.9, 3.35
 # name, functional Pass@1, functional Pass@5, fill, emphasized
 MODELS = (
-    ("Qwen3.5-9B", 0.83, 4.17, CORAL, True),
-    ("DeepSeek-V4-Pro", 31.67, 62.50, TEAL, True),
+    ("Qwen3.5-9B", 0.83, 4.17, CORAL, False),
+    ("DeepSeek-V4-Pro", 31.67, 62.50, TEAL, False),
     ("Qwen3.6-27B", 30.83, 70.83, BLUE, True),
     ("GLM-5.3", 39.17, 54.17, CORAL, True),
     ("DeepSeek-V4.1-Flash", 30.00, 58.33, WHITE, False),
 )
+# Right-hand key rows, in figure coordinates (y from top of the key block).
+KEY_Y = (0.78, 0.665, 0.55, 0.435, 0.32)
 
 
 def build() -> None:
     fig = plt.figure(figsize=(W, H), dpi=140)
-    ax = fig.add_axes([0.10, 0.18, 0.52, 0.65])
-    fig.text(0.035, 0.965, "Accuracy is not coverage", color=NAVY, fontsize=14,
-             weight="bold", va="top")
-    fig.text(0.035, 0.875, "Functional scores  /  24 designs × 5 samples", fontsize=9,
-             color=MUTED)
-    ax.plot([0, 80], [0, 80], color=GRAY, ls=(0, (4, 4)), lw=1, zorder=1)
-    ax.text(57, 52, "Pass@5 = Pass@1", rotation=45, fontsize=7.5,
-            color=MUTED, ha="center", va="center")
-    # Name labels for the clustered API points sit outside the plotting frame.
-    # Leaders stay outside the data cloud except for their short starting legs.
-    destinations = {
-        "Qwen3.6-27B": (87, 74),
-        "DeepSeek-V4-Pro": (87, 62),
-        "DeepSeek-V4.1-Flash": (87, 48),
-        "GLM-5.3": (87, 32),
-    }
-    for name, p1, p5, fill, _ in MODELS:
-        ax.scatter(p1, p5, s=82, marker="o" if fill != WHITE else "D",
-                   facecolor=fill, edgecolor=NAVY, linewidth=0.85, zorder=5)
-        if name == "Qwen3.5-9B":
-            ax.annotate("Qwen3.5-9B", (p1, p5), xytext=(9, 11),
-                        textcoords="offset points", fontsize=9, color=NAVY,
-                        arrowprops={"arrowstyle": "-", "color": MUTED, "lw": 0.7})
-            continue
-        tx, ty = destinations[name]
-        ax.annotate("", xy=(p1 + 1.5, p5), xytext=(tx - 2, ty),
-                    arrowprops={"arrowstyle": "-", "color": GRAY, "lw": 0.9,
-                                "connectionstyle": "arc3,rad=0.06"},
-                    annotation_clip=False, zorder=2)
-        ax.text(tx, ty + 1.5, name, fontsize=9.4, color=NAVY,
-                weight="bold" if name in ("GLM-5.3", "Qwen3.6-27B") else "normal",
-                clip_on=False, va="bottom")
-        ax.text(tx, ty - 2.2, f"{p1:.2f}% samples  /  {p5:.2f}% designs",
-                fontsize=8, color=MUTED, clip_on=False, va="top")
+    ax = fig.add_axes([0.085, 0.16, 0.475, 0.80])
+
+    # The equal-rate reference is explained in the caption, not on the plot.
+    ax.plot([0, 78], [0, 78], color=GRAY, ls=(0, (4, 4)), lw=1, zorder=1)
+
+    for name, p1, p5, fill, emph in MODELS:
+        ax.scatter(p1, p5, s=96 if emph else 74,
+                   marker="o" if fill != WHITE else "D",
+                   facecolor=fill, edgecolor=NAVY,
+                   linewidth=1.0 if emph else 0.8, zorder=5)
+
     ax.set_xlim(-3, 80)
-    ax.set_ylim(0, 80)
+    ax.set_ylim(-3, 82)
     ax.set_aspect("equal", adjustable="box")
     ax.set_xticks([0, 20, 40, 60, 80])
     ax.set_yticks([0, 20, 40, 60, 80])
@@ -67,8 +48,24 @@ def build() -> None:
         ax.spines[side].set_visible(False)
     for side in ("bottom", "left"):
         ax.spines[side].set_color(GRAY)
-    ax.set_xlabel("Functional Pass@1 (%)", fontsize=9.5, labelpad=6)
-    ax.set_ylabel("Functional Pass@5 (%)", fontsize=9.5, labelpad=6)
+    ax.set_xlabel("Functional Pass@1 (% of samples)", fontsize=9.5, labelpad=6)
+    ax.set_ylabel("Functional Pass@5 (% of designs)", fontsize=9.5, labelpad=6)
+
+    # Right-hand key: one swatch + name + both rates per model.
+    for (name, p1, p5, fill, emph), fy in zip(MODELS, KEY_Y):
+        marker = "D" if fill == WHITE else "o"
+        mfc = fill if fill != WHITE else WHITE
+        fig.add_artist(plt.Line2D(
+            [0.585], [fy], transform=fig.transFigure, marker=marker,
+            markersize=8 if emph else 7, linestyle="none",
+            markerfacecolor=mfc, markeredgecolor=NAVY,
+            markeredgewidth=1.0 if emph else 0.8, clip_on=False))
+        fig.text(0.615, fy + 0.028, name, fontsize=8.8, color=NAVY,
+                 fontweight="bold" if emph else "normal", va="center")
+        fig.text(0.615, fy - 0.026,
+                 f"{p1:.2f}% samples · {p5:.2f}% designs",
+                 fontsize=7.8, color=MUTED, va="center")
+
     save(fig, "fig5_model_pareto")
 
 

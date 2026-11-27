@@ -1,11 +1,9 @@
 """Shared hand-drawn style for the PICBench paper figures.
 
-Visual language follows the FEAST paper (10487_FEAST_Aligning_Agent_Fai.pdf):
-rounded ink-outlined boxes, soft pastel fills, hand-written labels.
-Implemented with matplotlib's ``path.sketch`` wobble (deterministic: the
-sketch RNG is seeded from the path, so rebuilds are byte-identical across
-processes) and the Comic Neue hand-drawn typeface, with DejaVu Sans as a
-per-character fallback for glyphs Comic Neue lacks (mu, >=, |, superscripts).
+Hand-drawn (sketch) aesthetics: ink-outlined boxes, soft pastel fills, and the
+Comic Neue hand-written typeface with DejaVu Sans as a per-character fallback.
+The wobble is deterministic (matplotlib's path.sketch seeds from the path), so
+rebuilds are reproducible.
 
 Coordinates in each figure are inches on a white canvas.
 Fonts live in ``paper/fonts/`` so the figures are reproducible offline.
@@ -22,20 +20,20 @@ ROOT = Path(__file__).resolve().parents[2]
 FONT_DIR = ROOT / "paper" / "fonts"
 OUT = Path("/tmp/paper_figures")
 
-NAVY = "#24354B"
-BLUE = "#4B7FA4"
-BLUE_SOFT = "#D5E3EE"
-TEAL = "#2A9988"
-TEAL_SOFT = "#D5EFEA"
-CORAL = "#D8807E"
-CORAL_SOFT = "#F6E4E3"
-AMBER = "#E5A85C"
-AMBER_DEEP = "#C4893E"
-AMBER_SOFT = "#FAEBCF"
-GRAY = "#C6CED8"
-GRAY_SOFT = "#EEF1F4"
+NAVY = "#1F2937"
+BLUE = "#3B76AF"
+BLUE_SOFT = "#DCE7F2"
+TEAL = "#1F8A70"
+TEAL_SOFT = "#DDEFE9"
+CORAL = "#C75146"
+CORAL_SOFT = "#F5E0DD"
+AMBER = "#E3A33B"
+AMBER_DEEP = "#B87A22"
+AMBER_SOFT = "#F8ECD4"
+GRAY = "#C9CFD6"
+GRAY_SOFT = "#F1F3F5"
 WHITE = "#FFFFFF"
-MUTED = "#5C6B7A"
+MUTED = "#5B6572"
 INK = NAVY
 
 # Locus colors stay inside the same semantic families as the audit.
