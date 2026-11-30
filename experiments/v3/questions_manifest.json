@@ -1,0 +1,64 @@
+{
+  "strategy": "failure_mass_reweight_unlocked_widths",
+  "batch": 3,
+  "seed": 20261128,
+  "count": 1000,
+  "by_template": {
+    "wide_bundle": 100,
+    "mixed_bundle": 100,
+    "heater_chain": 120,
+    "core_family": 120,
+    "ring_ports": 60,
+    "split_arms": 60,
+    "ring_bank": 60,
+    "mesh_ports": 60,
+    "joint_arms": 100,
+    "count_rows": 100,
+    "graft_chain": 120
+  },
+  "by_locus": {
+    "functional": 200,
+    "wrong_ports": 240,
+    "ellipsis": 200,
+    "wrong_model": 120,
+    "comment": 120,
+    "graft": 120
+  },
+  "by_naming": {
+    "explicit": 790,
+    "noname": 210
+  },
+  "widths": {
+    "2": 12,
+    "3": 15,
+    "4": 97,
+    "5": 14,
+    "6": 18,
+    "7": 11,
+    "8": 93
+  },
+  "distinct_fingerprints": 128,
+  "test_fingerprint_matches": 0,
+  "shingle_reject": 8,
+  "sax_checked": 1000,
+  "attempts": 1645,
+  "rejected": {
+    "noname_leak:OSU": 235,
+    "noname_leak:mzi": 178,
+    "noname_leak:mzm_dual": 56,
+    "noname_leak:mzm": 120,
+    "noname_leak:mzi_2x2": 11,
+    "forbidden:wdm wavelength set": 3,
+    "noname_leak:mzi_ps": 13,
+    "duplicate_spec": 15,
+    "noname_leak:coupler": 14
+  },
+  "path": "/mnt/oss/yanzhengan/optics-agent/data/weakness_questions_v3/questions.jsonl",
+  "changes_vs_batch1": [
+    "ports quota 80 -> 240, functional 120 -> 200, ellipsis 280 -> 200, wrong_model 280 -> 120",
+    "widths 4 and 8 allowed; exact graph-fingerprint check against all 24 expert references",
+    "mixed-device fabrics and composable ring banks raise structural diversity",
+    "half the items name devices by function only; the SAX id stays in the reference",
+    "joint four-parameter and count-target functional constraints added"
+  ]
+}

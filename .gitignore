@@ -30,6 +30,9 @@ scripts.md
 conda-envs/
 models/
 data/
+
+# Key experiment artifacts are committed under experiments/ (gzipped).
+!experiments/
 sft/
 third_party/
 *.safetensors
