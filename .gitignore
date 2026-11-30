@@ -34,7 +34,9 @@ data/
 # Key experiment artifacts are committed under experiments/ (gzipped).
 !experiments/
 sft/
-third_party/
+third_party/*
+!third_party/PICBench/
+third_party/PICBench/**/__pycache__/
 *.safetensors
 *.ckpt
 *.pt
