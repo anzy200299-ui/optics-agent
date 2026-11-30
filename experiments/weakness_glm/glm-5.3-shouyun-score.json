@@ -1,0 +1,1235 @@
+{
+  "n": 175,
+  "counts": {
+    "func": 141,
+    "syntax": 33,
+    "bad_json": 1
+  },
+  "rows": [
+    {
+      "id": "q0001",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0002",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0003",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0004",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0005",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0006",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0007",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0008",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0009",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0010",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0011",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0012",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0013",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0014",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0015",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0016",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0017",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0018",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0019",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0020",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0021",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0022",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0023",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0024",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0025",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0026",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0027",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0028",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0029",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0030",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0031",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0032",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0033",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0034",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0035",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0036",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0037",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0038",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0039",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0040",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0041",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0042",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0043",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0044",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0045",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0046",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0047",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0048",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0049",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0050",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0051",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0052",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0053",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0054",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0055",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0056",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0057",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0058",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0059",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0060",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0061",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0062",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0063",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0064",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0065",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0066",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0067",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0068",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0069",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0070",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0071",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0072",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0073",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0074",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0075",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0076",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0077",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0078",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0079",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0080",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0081",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0082",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0083",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0084",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0085",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0086",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0087",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0088",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0089",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0090",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0091",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0092",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0093",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0094",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0095",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0096",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0097",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0098",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0099",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0100",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0101",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0102",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0103",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0104",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0105",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0106",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0107",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0108",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "bad_json",
+      "detail": ""
+    },
+    {
+      "id": "q0109",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0110",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0111",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0112",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0113",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0114",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0115",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0116",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0117",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0118",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0119",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0120",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0121",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0122",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0123",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0124",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0125",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0126",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0127",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0128",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0129",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0130",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0131",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0132",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0133",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0134",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0135",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0136",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0137",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0138",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0139",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0140",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0141",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0142",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0143",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0144",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0145",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0146",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0147",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0148",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0149",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0150",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0151",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0152",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0153",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0154",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0155",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0156",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0157",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0158",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0159",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0160",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0161",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0162",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0163",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0164",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "syntax",
+      "detail": "Missing models. The following models are still missing to build the circuit:\n{\n    \"Missing Models\": [\"straight_heat_metal\"],\n    \"Given Mod"
+    },
+    {
+      "id": "q0165",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0166",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0167",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0168",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0169",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0170",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0171",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0172",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0173",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0175",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    },
+    {
+      "id": "q0176",
+      "locus": "ellipsis",
+      "template": "parallel_bundle",
+      "verdict": "func",
+      "detail": ""
+    }
+  ]
+}

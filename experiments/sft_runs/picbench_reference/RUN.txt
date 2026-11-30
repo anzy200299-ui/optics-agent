@@ -1,0 +1,7 @@
+Qwen3.5-9B full-parameter SFT, started from the base model.
+Data: /mnt/oss/yanzhengan/picbench_glm53_trajectories/picbench_reference.jsonl
+Learning rate: constant 5e-6 after warmup. Epoch 1 warmup ratio 0.05; later epochs warmup 0.
+Stop when a new epoch last-40 mean loss is not at least 0.02 below the previous epoch.
+Load the directory named in BEST, or the copy in best/.
+This directory is the PICBench reference-JSON run.
+Launch scripts live in the optics-agent repo under scripts/.
